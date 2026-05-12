@@ -57,11 +57,8 @@ class GenAIAdapter:
                     ),
                 )
 
-                # A lib Google GenAI faz o parse para pydantic automaticamente
-                # se response_schema for um modelo Pydantic. Fallback se a API não realizar o parse.
                 plan = response.parsed or CommitPlan.model_validate_json(response.text or "")
 
-                # Garante type hint (às vezes parsed vem tipado genérico)
                 if not isinstance(plan, CommitPlan):
                     plan = CommitPlan.model_validate(plan)
 

@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from oswald.core.exceptions import GitError, NotAGitRepoError
+from oswald.schemas.commit import CommitPlan
 from oswald.schemas.git import RawGitContext
 
 
@@ -33,19 +34,42 @@ class GitAdapter:
             GitError: se o comando falhar.
         """
         cmd = ["git", "-C", str(self.repo_path), *args]
+        cmd_str = " ".join(cmd)
         try:
             result = subprocess.run(
                 cmd,
                 check=True,
+                timeout=30,
                 capture_output=True,
                 text=True,
             )
+        except subprocess.TimeoutExpired:
+            raise GitError(cmd_str, "Timeout ao executar o comando")
         except subprocess.CalledProcessError as exc:
             raise GitError(
-                command=" ".join(cmd),
+                command=cmd_str,
                 stderr=exc.stderr.strip(),
             ) from exc
         return result.stdout
+
+    def apply_plan(self, plan: CommitPlan, dry_run: bool = False) -> None:
+        """Aplica os commits propostos ou exibe os comandos se for dry-run."""
+        if dry_run:
+            print("\n[DRY-RUN] Comandos que seriam executados:\n")
+        else:
+            print("\n💡 Sugestões de Commits (Execução ainda não implementada):\n")
+
+        for i, commit in enumerate(plan.commits, 1):
+            files_str = " ".join(f"'{f}'" for f in commit.files)
+            
+            if dry_run:
+                print(f"git add {files_str}")
+                print(f"git commit -m '{commit.message}'")
+                print()
+            else:
+                print(f"Commit {i}: {commit.message}")
+                print(f"Arquivos: {', '.join(commit.files)}")
+                print(f"Motivo: {commit.rationale}\n")
 
     def capture_status(self) -> str:
         """Executa `git status --porcelain` e retorna o output."""

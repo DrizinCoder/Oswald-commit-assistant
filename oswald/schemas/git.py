@@ -28,3 +28,19 @@ class ProcessedGitContext(BaseModel):
         default=[],
         description="Avisos gerados durante o processamento (arquivos filtrados, diffs truncados)",
     )
+
+    @property
+    def modified_files_set(self) -> set[str]:
+        """Extrai os nomes de arquivos do status (git status --porcelain)."""
+        if not self.status:
+            return set()
+
+        files = set()
+        for line in self.status.splitlines():
+            # O status porcelain é do formato 'XY path/to/file' (ex: ' M file.py')
+            if len(line) > 3:
+                # Pega a string a partir do index 3 e remove aspas caso existam espaços no nome
+                filepath = line[3:].strip().strip('"')
+                if filepath:
+                    files.add(filepath)
+        return files

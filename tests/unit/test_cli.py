@@ -20,18 +20,21 @@ class TestCliMain:
 
         with patch("oswald.cli.main.RepoStateValidator"), patch(
             "oswald.cli.main.DiffPreprocessor"
-        ), patch("oswald.cli.main.PromptBuilder") as mock_builder:
+        ), patch("oswald.cli.main.PromptBuilder") as mock_builder, patch(
+            "oswald.cli.main.GenAIAdapter"
+        ) as mock_genai:
             mock_builder_instance = mock_builder.return_value
             mock_builder_instance.build.return_value = "prompt teste"
 
-            # Evita parsear sys.argv real do pytest
-            with patch.object(sys, "argv", ["oswald"]):
-                exit_code = main()
+            mock_genai_instance = mock_genai.return_value
+            mock_genai_instance.generate_commits.return_value = MagicMock()
 
-        captured = capsys.readouterr()
+            # Evita parsear sys.argv real do pytest
+            with patch.object(sys, "argv", ["oswald"]), patch.dict("oswald.cli.main.os.environ", {"GOOGLE_API_KEY": "fake"}):
+                    exit_code = main()
+
         assert exit_code == 0
-        assert "Análise concluída com sucesso" in captured.out
-        assert "Prompt gerado com 12 caracteres" in captured.out
+        mock_instance.apply_plan.assert_called_once()
 
     @patch("oswald.cli.main.GitAdapter")
     def test_not_a_git_repo(
@@ -39,8 +42,8 @@ class TestCliMain:
     ) -> None:
         mock_git_adapter.side_effect = NotAGitRepoError("/fake")
 
-        with patch.object(sys, "argv", ["oswald"]):
-            exit_code = main()
+        with patch.object(sys, "argv", ["oswald"]), patch.dict("oswald.cli.main.os.environ", {"GOOGLE_API_KEY": "fake"}):
+                exit_code = main()
 
         captured = capsys.readouterr()
         assert exit_code == 1
