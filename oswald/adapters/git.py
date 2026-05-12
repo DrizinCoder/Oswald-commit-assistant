@@ -52,24 +52,31 @@ class GitAdapter:
             ) from exc
         return result.stdout
 
-    def apply_plan(self, plan: CommitPlan, dry_run: bool = False) -> None:
-        """Aplica os commits propostos ou exibe os comandos se for dry-run."""
-        if dry_run:
-            print("\n[DRY-RUN] Comandos que seriam executados:\n")
-        else:
-            print("\n💡 Sugestões de Commits (Execução ainda não implementada):\n")
+    def execute_commit(self, files: list[str], message: str) -> None:
+        """Executa git add seguido de git commit para um conjunto de arquivos.
+        
+        Este método é estritamente sequencial para garantir a integridade do índice.
+        """
+        if not files:
+            return
 
+        # 1. git add <files>
+        self._run_git("add", *files)
+
+        # 2. git commit -m <message>
+        self._run_git("commit", "-m", message)
+
+    def apply_plan(self, plan: CommitPlan, dry_run: bool = False) -> None:
+        """Exibe o plano de comandos se for dry-run."""
+        if not dry_run:
+            return
+
+        print("\n[DRY-RUN] Comandos que seriam executados:\n")
         for i, commit in enumerate(plan.commits, 1):
             files_str = " ".join(f"'{f}'" for f in commit.files)
-            
-            if dry_run:
-                print(f"git add {files_str}")
-                print(f"git commit -m '{commit.message}'")
-                print()
-            else:
-                print(f"Commit {i}: {commit.message}")
-                print(f"Arquivos: {', '.join(commit.files)}")
-                print(f"Motivo: {commit.rationale}\n")
+            print(f"git add {files_str}")
+            print(f"git commit -m '{commit.message}'")
+            print()
 
     def capture_status(self) -> str:
         """Executa `git status --porcelain` e retorna o output."""
