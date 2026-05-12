@@ -56,3 +56,11 @@ class MergeConflictError(InvalidRepoStateError):
             f"Conflitos de merge detectados em: {files_str}. "
             "Resolva os conflitos antes de usar o Oswald."
         )
+
+
+class LLMError(OswaldError):
+    """Erro de comunicação ou resposta inesperada da LLM."""
+
+
+class LLMValidationError(LLMError):
+    """A LLM retornou uma resposta estruturalmente inválida ou alucinou dados."""
