@@ -37,9 +37,7 @@ class ProcessedGitContext(BaseModel):
 
         files = set()
         for line in self.status.splitlines():
-            # O status porcelain é do formato 'XY path/to/file' (ex: ' M file.py')
             if len(line) > 3:
-                # Pega a string a partir do index 3 e remove aspas caso existam espaços no nome
                 filepath = line[3:].strip().strip('"')
                 if filepath:
                     files.add(filepath)
