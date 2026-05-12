@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 class GenAIAdapter:
     """Gerencia chamadas à LLM com schema validation e retries."""
 
-    PRIMARY_MODEL = "gemma-3-27b-it"
+    PRIMARY_MODEL = "gemma-4-31b-it"
     FALLBACK_MODEL = "gemini-2.5-flash"
 
     # Tentativa 1: sem delay, Tentativa 2: 1s, Tentativa 3: 2s, Tentativa 4: 4s (fallback)
