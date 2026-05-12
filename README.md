@@ -20,51 +20,47 @@ git diff sujo  →  LLM analisa  →  commits agrupados  →  você confirma  �
 
 ---
 
-## Instalação
+## Instalação e Configuração
 
 ```bash
-pip install oswald-commit
-export API_KEY=...
+# Com uv (recomendado)
+uv sync
+
+# Configure sua chave de API do Google Gemini
+export GOOGLE_API_KEY="sua_chave_aqui"
 ```
 
 ---
 
 ## Uso
 
+O Oswald é inteligente e entende o contexto do seu repositório. Ele analisa seu `git status`, `git diff` e os últimos 10 commits para aprender o estilo do projeto.
+
 ```bash
-# Fluxo padrão: analisa, mostra preview e pede confirmação
-oswald - Not_Implemented
+# Fluxo padrão: analisa, mostra preview interativo e executa
+oswald
 
-# Ver o que seria feito sem executar nada
-oswald --dry-run - Not_Implemented
+# Apenas ver as sugestões no terminal sem aplicar nada
+oswald --dry-run
 
-# Reanalisar e melhorar a mensagem do último commit
-oswald --amend - Not_Implemented
+# Desativar interface visual colorida (Rich)
+oswald --no-rich
 ```
 
 ---
 
-## Exemplo de output
+```text
+🚀 Oswald encontrou as seguintes sugestões de commit:
 
-```
-🔍 Analisando 7 arquivos modificados...
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Commit #1                                                                      ┃
+┠──────────┬─────────────────────────────────────────────────────────────────────┨
+┃ Mensagem │ feat: adiciona integração com Google GenAI                          ┃
+┃ Arquivos │ oswald/adapters/llm.py, tests/unit/test_llm_adapter.py              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  Rationale: Implementação do adapter LLM com suporte a retries e testes unitários.
 
-── Commit 1 ──────────────────────────────────────
-  feat: adiciona validação de CPF no cadastro
-  Arquivos: src/validators/cpf.py, tests/test_cpf.py
-  Motivo: implementação + teste da mesma feature
-
-── Commit 2 ──────────────────────────────────────
-  refactor: extrai lógica de formatação para utils
-  Arquivos: src/utils/format.py, src/models/user.py
-  Motivo: mudanças de estrutura sem impacto funcional
-
-── Commit 3 ──────────────────────────────────────
-  chore: atualiza dependências do projeto
-  Arquivos: pyproject.toml
-  Motivo: arquivo de config isolado dos demais
-
-Confirmar todos? [S/n/editar]
+Deseja aplicar este commit? (yes / no / edit / abort) [y]:
 ```
 
 ---
@@ -87,12 +83,15 @@ files = ["package-lock.json", "*.lock", "*.png"]
 
 ## Roadmap
 
-- [ ] Captura de diff + histórico git
-- [ ] Integração com API do Google Gemini
-- [ ] Preview interativo com rationale
-- [ ] Execução segura com validação de arquivos
-- [ ] Modo de edição no preview
+- [x] Captura de diff + histórico git
+- [x] Integração com API do Google Gemini
+- [x] Preview interativo com rationale (Rich TUI)
+- [x] Execução segura com validação de arquivos
+- [x] Modo de edição via editor de sistema
+- [x] Log de recovery automático
 - [ ] Suporte a `pre-commit` hook
+- [ ] Configuração via `.smartcommit.toml` ou `.oswald.toml`
+- [ ] Suporte a `--amend` e commits parciais (`git add -p` style)
 - [ ] Histórico local para personalização por desenvolvedor
 
 ---
