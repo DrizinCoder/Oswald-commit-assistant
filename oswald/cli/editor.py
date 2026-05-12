@@ -11,7 +11,7 @@ def edit_message(initial_message: str) -> str:
     Tenta usar as variáveis de ambiente VISUAL ou EDITOR. 
     Se nenhuma estiver setada, tenta 'vim' ou 'nano'.
     """
-    editor = os.environ.get("VISUAL") or os.environ.get("EDITOR") or "vim"
+    editor = os.environ.get("VISUAL") or os.environ.get("EDITOR") or "nano"
     
     with tempfile.NamedTemporaryFile(suffix=".tmp", mode="w+", delete=False) as tf:
         tf.write(initial_message)
