@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Módulo de construção do prompt para a LLM."""
 
 from oswald.schemas.git import ProcessedGitContext

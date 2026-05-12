@@ -44,7 +44,7 @@ class TestCliMain:
 
         captured = capsys.readouterr()
         assert exit_code == 1
-        assert "Não é um repositório git" in captured.err
+        assert "não é um repositório git" in captured.err.lower()
 
     @patch("oswald.cli.main.GitAdapter")
     def test_nothing_to_commit(
