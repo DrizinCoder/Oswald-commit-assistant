@@ -43,7 +43,7 @@ class TestGenAIAdapter:
         assert result == mock_commit_plan
         assert mock_client.models.generate_content.call_count == 1
         _, kwargs = mock_client.models.generate_content.call_args
-        assert kwargs["model"] == "gemma-3-27b-it"
+        assert kwargs["model"] == "gemma-4-31b-it"
 
     @patch("oswald.adapters.llm.genai.Client")
     @patch("oswald.adapters.llm.time.sleep")
