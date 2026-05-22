@@ -104,4 +104,69 @@ files = ["package-lock.json", "*.lock", "*.png"]
 
 ---
 
+## Como contribuir
+
+Contribuições são bem-vindas! O Oswald segue o fluxo padrão de projetos open source no GitHub.
+
+### Fluxo de contribuição
+
+**1. Fork e clone**
+
+Faça um fork do repositório pelo GitHub e clone o seu fork localmente:
+
+```bash
+git clone https://github.com/SEU_USUARIO/oswald.git
+cd oswald
+```
+
+**2. Crie uma branch**
+
+Nunca trabalhe direto na `main`. Crie uma branch descritiva a partir dela:
+
+```bash
+git checkout -b feat/suporte-pre-commit
+# ou
+git checkout -b fix/encoding-windows
+```
+
+**3. Configure o ambiente**
+
+```bash
+uv sync
+export GOOGLE_API_KEY="sua_chave_aqui"
+```
+
+**4. Faça suas alterações**
+
+Desenvolva, teste e use o próprio Oswald para commitar — afinal, é pra isso que ele serve. 😄
+
+**5. Abra um Pull Request**
+
+Envie sua branch para o seu fork e abra um PR para a branch `main` deste repositório:
+
+```bash
+git push origin feat/suporte-pre-commit
+```
+
+No PR, descreva o que foi feito, por que, e como testar. Se o PR resolve uma issue, referencie com `Closes #42`.
+
+---
+
+### Diretrizes
+
+- **Issues primeiro** — para mudanças grandes ou novas features, abra uma issue antes de codificar para alinhar a direção com os mantenedores.
+- **Commits semânticos** — use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`...). O Oswald vai te ajudar com isso.
+- **Testes** — se adicionou comportamento novo, adicione testes em `tests/`.
+- **Código em inglês, mensagens em português** — mantenha o padrão do projeto.
+
+---
+
+### Reportando bugs
+
+Abra uma [issue](https://github.com/SEU_USUARIO/oswald/issues) com:
+
+- O comando que você rodou
+- O output completo (com `--no-rich` se possível)
+- Versão do Python e do Git]
+  
 <p align="center">feito com preguiça de escrever mensagem de commit</p>
